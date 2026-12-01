@@ -8,11 +8,11 @@
 
 ## 2. Rama `feature/api-security`: proxy, clave y errores
 
-- [ ] 2.1 Implementar `server/rawgProxy.js` con lista blanca de rutas y parámetros, clave desde entorno y mapeo de errores 401/429/404. Verificación: tests con `fetch` simulado cubren ruta no permitida, POST, `key` del cliente ignorada, 401, 429, 404 y falta de clave.
-- [ ] 2.2 **Tarea de Seguridad 2:** crear el adaptador `api/rawg.js` (Vercel) y el plugin de Vite para desarrollo. Verificación: con una clave de prueba en `.env`, `npm run dev` responde en `/api/rawg?path=games` y en el navegador la URL no lleva `key`.
-- [ ] 2.3 Implementar `src/services/rawgClient.js` (solo llama a `/api/rawg`) con errores tipados y manejo de 401/429/404/red. Verificación: tests unitarios del cliente para cada código.
-- [ ] 2.4 Implementar el hook `useGames` con paginación básica y cancelación de peticiones. Verificación: test que comprueba página siguiente/anterior y límites.
-- [ ] 2.5 Documentar el proxy en el README. Verificación: la sección describe rutas permitidas y códigos de error. Fusionar a `main` con `--no-ff` solo si 2.1-2.4 están en `[x]` y `npm test` pasa.
+- [x] 2.1 Implementar `server/rawgProxy.js` con lista blanca de rutas y parámetros, clave desde entorno y mapeo de errores 401/429/404. Verificación: tests con `fetch` simulado cubren ruta no permitida, POST, `key` del cliente ignorada, 401, 429, 404 y falta de clave.
+- [x] 2.2 **Tarea de Seguridad 2:** crear el adaptador `api/rawg.js` (Vercel) y el plugin de Vite para desarrollo. Verificación: con una clave de prueba en `.env`, `npm run dev` responde en `/api/rawg?path=games` y en el navegador la URL no lleva `key`.
+- [x] 2.3 Implementar `src/services/rawgClient.js` (solo llama a `/api/rawg`) con errores tipados y manejo de 401/429/404/red. Verificación: tests unitarios del cliente para cada código.
+- [x] 2.4 Implementar el hook `useGames` con paginación básica y cancelación de peticiones. Verificación: test que comprueba página siguiente/anterior y límites.
+- [x] 2.5 Documentar el proxy en el README. Verificación: la sección describe rutas permitidas y códigos de error. Fusionar a `main` con `--no-ff` solo si 2.1-2.4 están en `[x]` y `npm test` pasa.
 
 ## 3. Rama `feature/game-cards`: tarjetas, detalle y render seguro
 
