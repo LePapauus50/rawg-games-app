@@ -4,7 +4,7 @@
 
 - [x] 1.1 **Tarea de Seguridad 1:** configurar `.gitignore` y `.env.example` antes del primer commit con código de API. Verificación: `git check-ignore .env` devuelve `.env` y el primer commit (`7e68684`) contiene solo `.gitignore`, `.env.example` y OpenSpec.
 - [x] 1.2 Crear el proyecto Vite + React con Vitest y Testing Library. Verificación: `npm run build` y `npm test` terminan sin errores.
-- [ ] 1.3 Escribir `README.md` con qué es, cómo configurar `.env`, cómo arrancar y el modelo de seguridad. Verificación: un clon limpio arranca siguiendo solo el README.
+- [x] 1.3 Escribir `README.md` con qué es, cómo configurar `.env`, cómo arrancar y el modelo de seguridad. Verificación: un clon limpio arranca siguiendo solo el README.
 
 ## 2. Rama `feature/api-security`: proxy, clave y errores
 
@@ -31,13 +31,13 @@
 
 ## 5. Auditoría de seguridad y verificación integrada
 
-- [ ] 5.1 **Tarea de Seguridad 3:** auditoría personal antes de subir a GitHub: buscar la clave real en archivos y en `git log -p`, ejecutar `npm audit` y revisar dependencias. Verificación: el script `scripts/audit.mjs` (o los comandos documentados) termina sin coincidencias y `npm audit` sin vulnerabilidades altas o críticas.
-- [ ] 5.2 Compilar con `npm run build` con la clave definida y buscarla en `dist/`. Verificación: cero coincidencias en `dist/`.
+- [x] 5.1 **Tarea de Seguridad 3:** auditoría personal antes de subir a GitHub: buscar la clave real en archivos y en `git log -p`, ejecutar `npm audit` y revisar dependencias. Verificación: el script `scripts/audit.mjs` (o los comandos documentados) termina sin coincidencias y `npm audit` sin vulnerabilidades altas o críticas.
+- [x] 5.2 Compilar con `npm run build` con la clave definida y buscarla en `dist/`. Verificación: cero coincidencias en `dist/`.
 - [ ] 5.3 Probar la app completa en local con la API Key real (acción de Pablo, requiere su clave). Verificación: los juegos cargan y en `F12 → Network` ninguna URL contiene `key=`.
 
 ## 6. Hosting, entrega e informe
 
-- [ ] 6.1 Completar la tabla comparativa de plataformas en `docs/hosting-comparison.md` con la columna "Cuándo elegirla" y la elección justificada. Verificación: las cinco plataformas tienen fila completa.
+- [x] 6.1 Completar la tabla comparativa de plataformas en `docs/hosting-comparison.md` con la columna "Cuándo elegirla" y la elección justificada. Verificación: las cinco plataformas tienen fila completa.
 - [ ] 6.2 Redactar `docs/informe-decision.md` con las tres respuestas del enunciado. Verificación: las tres preguntas están respondidas y revisadas por Pablo.
 - [ ] 6.3 Crear el repositorio en GitHub, subir `main` y las ramas `feature/...` y crear el tablero GitHub Project (columnas To Do, In Progress, Review / Testing, Done) (acción de Pablo, requiere su cuenta). Verificación: el repo muestra las ramas y las fusiones, y el tablero tiene las columnas.
 - [ ] 6.4 Desplegar en Vercel: importar el repo, añadir `RAWG_API_KEY` en Environment Variables y activar el despliegue continuo (acción de Pablo, requiere su cuenta). Verificación: la URL pública carga juegos y `F12 → Network` no muestra la clave.
