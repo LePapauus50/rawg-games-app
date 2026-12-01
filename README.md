@@ -32,4 +32,6 @@ Límite conocido: el proxy es público (cualquiera puede llamar a `/api/rawg`) y
 - `server/`: lógica del proxy (pura y testeada) y plugin de Vite para desarrollo.
 - `src/services/rawgClient.js`: cliente HTTP del frontend (errores tipados).
 - `src/hooks/useGames.js`: carga y paginación.
+- `src/components/`: `GameCard`, `GameGrid`, `Pagination`, `GameDetail`, `StatusMessage`. Todo dato externo se pinta como texto; las imágenes solo si son `https://`; los ids de ruta se validan (`src/lib/safe.js`).
+- `src/security.test.js`: falla si el código usa `innerHTML` o llama a RAWG directamente.
 - `openspec/changes/rawg-games-app/`: proposal, specs, design y tasks.
