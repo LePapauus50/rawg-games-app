@@ -36,3 +36,7 @@ Límite conocido: el proxy es público (cualquiera puede llamar a `/api/rawg`) y
 - `src/components/`: `GameCard`, `GameGrid`, `Pagination`, `GameDetail`, `StatusMessage`. Todo dato externo se pinta como texto; las imágenes solo si son `https://`; los ids de ruta se validan (`src/lib/safe.js`).
 - `src/security.test.js`: falla si el código usa `innerHTML` o llama a RAWG directamente.
 - `openspec/changes/rawg-games-app/`: proposal, specs, design y tasks.
+
+## Despliegue
+
+Elegida: **Vercel** (frontend Vite + función serverless). Comparativa de plataformas y pasos en [`docs/hosting-comparison.md`](docs/hosting-comparison.md); informe de decisión en [`docs/informe-decision.md`](docs/informe-decision.md). Variable necesaria en el panel de la plataforma: `RAWG_API_KEY`. `vercel.json` añade una CSP estricta y otras cabeceras de seguridad.
