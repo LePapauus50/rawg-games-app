@@ -2,7 +2,7 @@
 
 Aplicación web en React (Vite) que consume la API gratuita de [RAWG](https://rawg.io/apidocs): juegos populares con paginación, buscador, filtros por género y plataforma y ficha de detalle.
 
-Repositorio: <https://github.com/LePapauus50/rawg-games-app>
+Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Tablero Kanban: <https://github.com/users/LePapauus50/projects/1>
 
 Proyecto individual del módulo de seguridad y despliegue, desarrollado con OpenSpec (la carpeta `openspec/` contiene la propuesta, las specs, el diseño y las tareas, con la seguridad integrada).
 

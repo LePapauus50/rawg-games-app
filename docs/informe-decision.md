@@ -2,7 +2,7 @@
 
 > Borrador preparado para que lo revises y lo reescribas con tus palabras antes de entregarlo. Los datos marcados con **[COMPLETAR]** dependen del despliegue real.
 
-Proyecto: Explorador de videojuegos con la API de RAWG (React + Vite + función serverless).
+Proyecto: Explorador de videojuegos con la API de RAWG (React + Vite + función serverless). Tablero Kanban: <https://github.com/users/LePapauus50/projects/1>
 Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Aplicación desplegada: **[COMPLETAR: URL pública]**
 
 ## 1. ¿Qué plataforma elegí y por qué descarté las otras?
