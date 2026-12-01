@@ -24,10 +24,10 @@
 
 ## 4. Rama `feature/search-filters`: buscador y filtros
 
-- [ ] 4.1 Crear `SearchBar` con *debounce* de 400 ms y vuelta a la página 1. Verificación: test con temporizadores falsos: varias teclas generan una sola petición.
-- [ ] 4.2 Crear `Filters` (género y plataforma) cargando opciones desde `/api/rawg?path=genres` y `platforms/lists/parents`. Verificación: test de selección y de petición con ambos parámetros.
-- [ ] 4.3 Combinar búsqueda + género + plataforma + paginación y añadir "Limpiar filtros" y mensaje "No se encontraron juegos". Verificación: tests de combinación, limpieza y vacío.
-- [ ] 4.4 Validar valores de filtro en el proxy (solo `[a-z0-9,_-]`). Verificación: test del proxy que devuelve 400 con caracteres no permitidos. Fusionar a `main` con `--no-ff` si 4.1-4.4 están en `[x]`.
+- [x] 4.1 Crear `SearchBar` con *debounce* de 400 ms y vuelta a la página 1. Verificación: test con temporizadores falsos: varias teclas generan una sola petición.
+- [x] 4.2 Crear `Filters` (género y plataforma) cargando opciones desde `/api/rawg?path=genres` y `platforms/lists/parents`. Verificación: test de selección y de petición con ambos parámetros.
+- [x] 4.3 Combinar búsqueda + género + plataforma + paginación y añadir "Limpiar filtros" y mensaje "No se encontraron juegos". Verificación: tests de combinación, limpieza y vacío.
+- [x] 4.4 Validar valores de filtro en el proxy (solo `[a-z0-9,_-]`). Verificación: test del proxy que devuelve 400 con caracteres no permitidos. Fusionar a `main` con `--no-ff` si 4.1-4.4 están en `[x]`.
 
 ## 5. Auditoría de seguridad y verificación integrada
 

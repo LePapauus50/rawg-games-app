@@ -71,7 +71,8 @@ export const PAGE_SIZE = 20
 export function getGames({ page = 1, search, genres, platforms } = {}, options) {
   return rawgFetch(
     'games',
-    { page, page_size: PAGE_SIZE, ordering: '-added', search, genres, platforms },
+    // "platforms" del usuario son ids de plataformas padre de RAWG (PC, PlayStation...): parent_platforms.
+    { page, page_size: PAGE_SIZE, ordering: '-added', search, genres, parent_platforms: platforms },
     options,
   )
 }

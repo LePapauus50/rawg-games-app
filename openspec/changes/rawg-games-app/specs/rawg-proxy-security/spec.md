@@ -33,7 +33,7 @@ El frontend SHALL llamar solo al proxy propio (`/api/rawg`). El proxy MUST añad
 - **THEN** no aparece ninguna coincidencia
 
 ### Requirement: El proxy solo reenvía rutas y parámetros permitidos
-El proxy SHALL aceptar únicamente peticiones GET a una lista blanca de rutas de RAWG (`games`, `games/{id}`, `genres`, `platforms/lists/parents`) y a una lista blanca de parámetros (`page`, `page_size`, `search`, `genres`, `platforms`, `ordering`). Cualquier otra cosa MUST rechazarse con 400 o 405 y no llegar a RAWG. El parámetro `key` enviado por el cliente MUST ignorarse.
+El proxy SHALL aceptar únicamente peticiones GET a una lista blanca de rutas de RAWG (`games`, `games/{id}`, `genres`, `platforms/lists/parents`) y a una lista blanca de parámetros (`page`, `page_size`, `search`, `genres`, `parent_platforms`, `ordering`). Cualquier otra cosa MUST rechazarse con 400 o 405 y no llegar a RAWG. El parámetro `key` enviado por el cliente MUST ignorarse.
 
 #### Scenario: Ruta no permitida
 - **WHEN** el cliente pide `path=developers/../creators` u otra ruta fuera de la lista

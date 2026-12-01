@@ -34,7 +34,7 @@ Exploración previa (`/opsx:explore`) y conclusiones sobre la clave:
 
 ### D2. Un único endpoint con lista blanca: `GET /api/rawg?path=...&...`
 - `path` debe coincidir exactamente con: `games`, `games/<id>` (id numérico o slug `[a-z0-9-]+`), `genres`, `platforms/lists/parents`.
-- Solo se reenvían los parámetros `page`, `page_size`, `search`, `genres`, `platforms`, `ordering`; cada uno validado por patrón y longitud. `key` del cliente se descarta.
+- Solo se reenvían los parámetros `page`, `page_size`, `search`, `genres`, `parent_platforms` (ids de la lista de plataformas padre de RAWG), `ordering`; cada uno validado por patrón y longitud. `key` del cliente se descarta.
 - Solo método GET. El proxy construye la URL con `URL` y `URLSearchParams` (nunca concatenando texto) para evitar inyección de parámetros y *path traversal*.
 - Se evita así un proxy abierto (SSRF / abuso de cuota): nada de lo que envía el cliente decide el host.
 
@@ -69,7 +69,7 @@ Exploración previa (`/opsx:explore`) y conclusiones sobre la clave:
 ### D8. Repositorio y flujo de ramas
 - `main` protegido por disciplina: solo se fusiona un módulo cuando sus tareas están en `[x]` y sus tests pasan.
 - Ramas: `feature/api-security` (proxy, entorno, cliente HTTP, paginación), `feature/game-cards` (tarjetas, detalle, render seguro), `feature/search-filters` (buscador y filtros). Fusiones con `--no-ff` para que se vea el historial.
-- Commits con la identidad de Pablo y el correo *noreply* de GitHub; sin datos personales en el repositorio.
+- Commits con la cuenta de GitHub personal (`LePapauus50`) y su correo *noreply*; sin nombre real, correos ni otros datos personales en el repositorio ni en el historial.
 
 ## Risks / Trade-offs
 

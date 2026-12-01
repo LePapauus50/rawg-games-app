@@ -4,22 +4,27 @@ import { vi, beforeEach } from 'vitest'
 
 vi.mock('./services/rawgClient.js', async () => {
   const actual = await vi.importActual('./services/rawgClient.js')
-  return { ...actual, getGames: vi.fn(), getGame: vi.fn() }
+  return { ...actual, getGames: vi.fn(), getGame: vi.fn(), getGenres: vi.fn(), getPlatforms: vi.fn() }
 })
 
-import { getGames, getGame } from './services/rawgClient.js'
+import { getGames, getGame, getGenres, getPlatforms } from './services/rawgClient.js'
 import App from './App.jsx'
 
 const page1 = { results: [{ id: 1, name: 'Juego Uno' }], next: true, previous: false }
 const page2 = { results: [{ id: 2, name: 'Juego Dos' }], next: false, previous: true }
+const empty = { results: [], next: false, previous: false }
 
 beforeEach(() => {
   getGames.mockReset()
   getGame.mockReset()
+  getGenres.mockReset()
+  getPlatforms.mockReset()
+  getGenres.mockResolvedValue({ results: [{ id: 4, slug: 'action', name: 'Action' }, { id: 51, slug: 'indie', name: 'Indie' }] })
+  getPlatforms.mockResolvedValue({ results: [{ id: 1, name: 'PC' }, { id: 2, name: 'PlayStation' }] })
   window.location.hash = ''
 })
 
-describe('App', () => {
+describe('listado y paginación', () => {
   it('muestra el título y el listado inicial', async () => {
     getGames.mockResolvedValue(page1)
     render(<App />)
@@ -52,5 +57,71 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Juego Dos', level: 2 })).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: /volver/i }))
     await waitFor(() => expect(screen.getByText('Página 2')).toBeInTheDocument())
+  })
+})
+
+describe('búsqueda y filtros', () => {
+  it('carga las opciones de género y plataforma desde el proxy', async () => {
+    getGames.mockResolvedValue(page1)
+    render(<App />)
+    expect(await screen.findByRole('option', { name: 'Action' })).toBeInTheDocument()
+    expect(await screen.findByRole('option', { name: 'PlayStation' })).toBeInTheDocument()
+  })
+
+  it('filtrar por género pide solo ese género y vuelve a la página 1', async () => {
+    getGames.mockResolvedValue(page1)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText('Juego Uno')
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    await waitFor(() => expect(getGames).toHaveBeenCalledTimes(2))
+    await screen.findByText('Página 2')
+    await screen.findByRole('option', { name: 'Action' })
+    await user.selectOptions(screen.getByLabelText('Género'), 'action')
+    await waitFor(() => expect(getGames.mock.calls.at(-1)[0]).toMatchObject({ page: 1, genres: 'action' }))
+  })
+
+  it('combina género y plataforma en la misma petición', async () => {
+    getGames.mockResolvedValue(page1)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByRole('option', { name: 'Action' })
+    await user.selectOptions(screen.getByLabelText('Género'), 'indie')
+    await user.selectOptions(screen.getByLabelText('Plataforma'), '2')
+    await waitFor(() =>
+      expect(getGames.mock.calls.at(-1)[0]).toMatchObject({ genres: 'indie', platforms: '2', page: 1 }),
+    )
+  })
+
+  it('"Limpiar filtros" vuelve al listado de populares', async () => {
+    getGames.mockResolvedValue(page1)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByRole('option', { name: 'Action' })
+    const clear = screen.getByRole('button', { name: /limpiar filtros/i })
+    expect(clear).toBeDisabled()
+    await user.selectOptions(screen.getByLabelText('Género'), 'action')
+    expect(clear).toBeEnabled()
+    await user.click(clear)
+    await waitFor(() => expect(getGames.mock.calls.at(-1)[0]).toMatchObject({ page: 1, genres: '', search: '', platforms: '' }))
+    expect(screen.getByLabelText('Género')).toHaveValue('')
+  })
+
+  it('muestra "No se encontraron juegos" si no hay resultados', async () => {
+    getGames.mockResolvedValueOnce(page1).mockResolvedValue(empty)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText('Juego Uno')
+    await screen.findByRole('option', { name: 'Action' })
+    await user.selectOptions(screen.getByLabelText('Género'), 'indie')
+    expect(await screen.findByText('No se encontraron juegos.')).toBeInTheDocument()
+  })
+
+  it('si fallan las opciones de filtro avisa pero el listado sigue funcionando', async () => {
+    getGames.mockResolvedValue(page1)
+    getGenres.mockImplementation(() => Promise.reject(new Error('fallo')))
+    render(<App />)
+    expect(await screen.findByText('Juego Uno')).toBeInTheDocument()
+    expect(await screen.findByText(/no se pudieron cargar los filtros/i)).toBeInTheDocument()
   })
 })
