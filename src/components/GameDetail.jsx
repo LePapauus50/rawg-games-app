@@ -50,7 +50,11 @@ export default function GameDetail({ id }) {
   const genres = genreNames(game)
   const platforms = platformNames(game)
   const description = asText(game.description_raw)
-  const paragraphs = description.split(/\n+/).map((p) => p.trim()).filter(Boolean)
+  // RAWG deja marcas de títulos tipo "###Setting" en el texto plano: se quitan solo para que se lea bien.
+  const paragraphs = description
+    .split(/\n+/)
+    .map((p) => p.replace(/^#{1,6}\s*/, '').trim())
+    .filter(Boolean)
 
   return (
     <section className="detail">
