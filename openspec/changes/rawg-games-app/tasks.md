@@ -3,7 +3,7 @@
 ## 1. Preparación del repositorio y seguridad base (rama `main`)
 
 - [x] 1.1 **Tarea de Seguridad 1:** configurar `.gitignore` y `.env.example` antes del primer commit con código de API. Verificación: `git check-ignore .env` devuelve `.env` y el primer commit (`7e68684`) contiene solo `.gitignore`, `.env.example` y OpenSpec.
-- [ ] 1.2 Crear el proyecto Vite + React con Vitest y Testing Library. Verificación: `npm run build` y `npm test` terminan sin errores.
+- [x] 1.2 Crear el proyecto Vite + React con Vitest y Testing Library. Verificación: `npm run build` y `npm test` terminan sin errores.
 - [ ] 1.3 Escribir `README.md` con qué es, cómo configurar `.env`, cómo arrancar y el modelo de seguridad. Verificación: un clon limpio arranca siguiendo solo el README.
 
 ## 2. Rama `feature/api-security`: proxy, clave y errores
