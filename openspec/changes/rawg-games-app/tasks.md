@@ -16,11 +16,11 @@
 
 ## 3. Rama `feature/game-cards`: tarjetas, detalle y render seguro
 
-- [ ] 3.1 Crear `GameCard` y `GameGrid` (portada, Metacritic, plataformas, valores alternativos, estados de carga/error/vacío). Verificación: tests de render con datos completos y con datos ausentes.
-- [ ] 3.2 Crear `Pagination` y conectar el listado de populares en `App`. Verificación: test de botones desactivados en primera y última página.
-- [ ] 3.3 Crear `GameDetail` con navegación por hash que conserva página y filtros, usando `description_raw`. Verificación: test de ficha y de botón Volver.
-- [ ] 3.4 Pintar siempre texto (sin `innerHTML`) y aceptar solo imágenes `https://`. Verificación: test con `<img src=x onerror=...>` en nombre y descripción que muestra texto literal y no crea elementos `img` extra, y test que falla si aparece `innerHTML` o `dangerouslySetInnerHTML` en `src/`.
-- [ ] 3.5 Documentar componentes y render seguro en el README. Verificación: sección añadida. Fusionar a `main` con `--no-ff` si 3.1-3.4 están en `[x]` y los tests pasan.
+- [x] 3.1 Crear `GameCard` y `GameGrid` (portada, Metacritic, plataformas, valores alternativos, estados de carga/error/vacío). Verificación: tests de render con datos completos y con datos ausentes.
+- [x] 3.2 Crear `Pagination` y conectar el listado de populares en `App`. Verificación: test de botones desactivados en primera y última página.
+- [x] 3.3 Crear `GameDetail` con navegación por hash que conserva página y filtros, usando `description_raw`. Verificación: test de ficha y de botón Volver.
+- [x] 3.4 Pintar siempre texto (sin `innerHTML`) y aceptar solo imágenes `https://`. Verificación: test con `<img src=x onerror=...>` en nombre y descripción que muestra texto literal y no crea elementos `img` extra, y test que falla si aparece `innerHTML` o `dangerouslySetInnerHTML` en `src/`.
+- [x] 3.5 Documentar componentes y render seguro en el README. Verificación: sección añadida. Fusionar a `main` con `--no-ff` si 3.1-3.4 están en `[x]` y los tests pasan.
 
 ## 4. Rama `feature/search-filters`: buscador y filtros
 
