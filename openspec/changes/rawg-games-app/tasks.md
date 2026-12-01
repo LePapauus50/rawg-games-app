@@ -33,7 +33,7 @@
 
 - [x] 5.1 **Tarea de Seguridad 3:** auditoría personal antes de subir a GitHub: buscar la clave real en archivos y en `git log -p`, ejecutar `npm audit` y revisar dependencias. Verificación: el script `scripts/audit.mjs` (o los comandos documentados) termina sin coincidencias y `npm audit` sin vulnerabilidades altas o críticas.
 - [x] 5.2 Compilar con `npm run build` con la clave definida y buscarla en `dist/`. Verificación: cero coincidencias en `dist/`.
-- [ ] 5.3 Probar la app completa en local con la API Key real (acción de Pablo, requiere su clave). Verificación: los juegos cargan y en `F12 → Network` ninguna URL contiene `key=`.
+- [x] 5.3 Probar la app completa en local con la API Key real (acción de Pablo, requiere su clave). Verificación: los juegos cargan y en `F12 → Network` ninguna URL contiene `key=`. Hecho el 2026-12-01 en el navegador con la clave real: listado, búsqueda, filtros combinados, vacío, ficha, volver y paginación; en Network ninguna URL lleva `key=`.
 
 ## 6. Hosting, entrega e informe
 

@@ -42,6 +42,13 @@ describe('GameDetail', () => {
     expect(container.querySelector('b')).toBeNull()
   })
 
+  it('quita las marcas de título (###) de la descripción de RAWG', async () => {
+    getGame.mockResolvedValue({ id: 1, name: 'X', description_raw: 'Intro.\n\n###Setting\n\nTexto del mundo.' })
+    render(<GameDetail id="1" />)
+    expect(await screen.findByText('Setting')).toBeInTheDocument()
+    expect(screen.queryByText(/###/)).toBeNull()
+  })
+
   it('muestra "Juego no encontrado" ante un 404', async () => {
     getGame.mockImplementation(() => Promise.reject(new RawgError('not_found', 404)))
     render(<GameDetail id="999" />)
