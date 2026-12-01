@@ -60,6 +60,41 @@ describe('listado y paginación', () => {
   })
 })
 
+describe('pantalla de puntos y tema', () => {
+  it('muestra el total de títulos que declara RAWG en la pantalla', async () => {
+    getGames.mockResolvedValue({ ...page1, count: 901661 })
+    render(<App />)
+    expect(await screen.findByRole('img', { name: /901\.661 juegos|901,661 juegos|901661 juegos/ })).toBeInTheDocument()
+  })
+
+  it('la cabecera sigue siendo un h1 legible para lectores de pantalla', async () => {
+    getGames.mockResolvedValue(page1)
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1, name: /explorador de videojuegos/i })).toBeInTheDocument()
+    await screen.findByText('Juego Uno')
+  })
+
+  it('numera las tarjetas por rango de popularidad y sigue contando en la página 2', async () => {
+    getGames.mockResolvedValueOnce({ ...page1, count: 40 }).mockResolvedValueOnce({ ...page2, count: 40 })
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText('Juego Uno')
+    expect(screen.getByText('#001')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(await screen.findByText('#021')).toBeInTheDocument()
+  })
+
+  it('el interruptor cambia el tema de toda la app', async () => {
+    getGames.mockResolvedValue(page1)
+    const user = userEvent.setup()
+    render(<App />)
+    const before = document.documentElement.getAttribute('data-theme')
+    await user.click(screen.getByRole('switch'))
+    expect(document.documentElement.getAttribute('data-theme')).not.toBe(before)
+    await screen.findByText('Juego Uno')
+  })
+})
+
 describe('búsqueda y filtros', () => {
   it('carga las opciones de género y plataforma desde el proxy', async () => {
     getGames.mockResolvedValue(page1)

@@ -24,6 +24,17 @@ describe('useGames', () => {
     expect(result.current.hasPrev).toBe(false)
   })
 
+  it('expone el total de resultados y lo conserva mientras carga la siguiente página', async () => {
+    getGames.mockResolvedValueOnce({ results: [], next: true, previous: false, count: 901661 })
+    getGames.mockImplementationOnce(() => new Promise(() => {}))
+    const { result, rerender } = renderHook(({ page }) => useGames({ page }), { initialProps: { page: 1 } })
+    expect(result.current.count).toBeNull()
+    await waitFor(() => expect(result.current.count).toBe(901661))
+    rerender({ page: 2 })
+    await waitFor(() => expect(result.current.loading).toBe(true))
+    expect(result.current.count).toBe(901661)
+  })
+
   it('pide otra página cuando cambia el número de página', async () => {
     getGames.mockResolvedValue({ results: [], next: false, previous: true })
     const { rerender, result } = renderHook(({ page }) => useGames({ page }), { initialProps: { page: 1 } })
