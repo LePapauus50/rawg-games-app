@@ -40,8 +40,8 @@
 - [x] 6.1 Completar la tabla comparativa de plataformas en `docs/hosting-comparison.md` con la columna "Cuándo elegirla" y la elección justificada. Verificación: las cinco plataformas tienen fila completa.
 - [ ] 6.2 Redactar `docs/informe-decision.md` con las tres respuestas del enunciado. Verificación: las tres preguntas están respondidas y revisadas por Pablo.
 - [x] 6.3 Crear el repositorio en GitHub, subir `main` y las ramas `feature/...` y crear el tablero GitHub Project (columnas To Do, In Progress, Review / Testing, Done) (acción de Pablo, requiere su cuenta). Verificación: el repo muestra las ramas y las fusiones, y el tablero tiene las columnas. Hecho el 2026-12-01: repositorio público, 6 ramas y tablero público con columnas Por hacer, En progreso, Revisión / Pruebas y Hecho.
-- [ ] 6.4 Desplegar en Vercel: importar el repo, añadir `RAWG_API_KEY` en Environment Variables y activar el despliegue continuo (acción de Pablo, requiere su cuenta). Verificación: la URL pública carga juegos y `F12 → Network` no muestra la clave.
-- [ ] 6.5 Poner la URL pública en el README y en el informe. Verificación: los enlaces abren la app.
+- [x] 6.4 Desplegar en Vercel: importar el repo, añadir `RAWG_API_KEY` en Environment Variables y activar el despliegue continuo (acción de Pablo, requiere su cuenta). Verificación: la URL pública carga juegos y `F12 → Network` no muestra la clave. Hecho el 2026-12-01: desplegado en Vercel (plan Hobby) con RAWG_API_KEY en el panel; en producción la home da 200 con CSP, /api/rawg devuelve datos reales, rechaza rutas y métodos inválidos y ninguna URL ni respuesta contiene la clave.
+- [x] 6.5 Poner la URL pública en el README y en el informe. Verificación: los enlaces abren la app. Hecho el 2026-12-01.
 
 ## Workflow follow-up
 

@@ -2,7 +2,7 @@
 
 Aplicación web en React (Vite) que consume la API gratuita de [RAWG](https://rawg.io/apidocs): juegos populares con paginación, buscador, filtros por género y plataforma y ficha de detalle.
 
-Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Tablero Kanban: <https://github.com/users/LePapauus50/projects/1>
+Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Tablero Kanban: <https://github.com/users/LePapauus50/projects/1> · Aplicación desplegada: <https://rawg-games-app-eight.vercel.app>
 
 Proyecto individual del módulo de seguridad y despliegue, desarrollado con OpenSpec (la carpeta `openspec/` contiene la propuesta, las specs, el diseño y las tareas, con la seguridad integrada).
 
@@ -41,4 +41,4 @@ Límite conocido: el proxy es público (cualquiera puede llamar a `/api/rawg`) y
 
 ## Despliegue
 
-Elegida: **Vercel** (frontend Vite + función serverless). Comparativa de plataformas y pasos en [`docs/hosting-comparison.md`](docs/hosting-comparison.md); informe de decisión en [`docs/informe-decision.md`](docs/informe-decision.md). Variable necesaria en el panel de la plataforma: `RAWG_API_KEY`. `vercel.json` añade una CSP estricta y otras cabeceras de seguridad.
+Aplicación pública: <https://rawg-games-app-eight.vercel.app>. Elegida: **Vercel** (frontend Vite + función serverless). Comparativa de plataformas y pasos en [`docs/hosting-comparison.md`](docs/hosting-comparison.md); informe de decisión en [`docs/informe-decision.md`](docs/informe-decision.md). Variable necesaria en el panel de la plataforma: `RAWG_API_KEY`. `vercel.json` añade una CSP estricta y otras cabeceras de seguridad.

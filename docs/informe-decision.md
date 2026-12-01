@@ -3,7 +3,7 @@
 > Borrador preparado para que lo revises y lo reescribas con tus palabras antes de entregarlo. Los datos marcados con **[COMPLETAR]** dependen del despliegue real.
 
 Proyecto: Explorador de videojuegos con la API de RAWG (React + Vite + función serverless). Tablero Kanban: <https://github.com/users/LePapauus50/projects/1>
-Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Aplicación desplegada: **[COMPLETAR: URL pública]**
+Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Aplicación desplegada: <https://rawg-games-app-eight.vercel.app>
 
 ## 1. ¿Qué plataforma elegí y por qué descarté las otras?
 
@@ -31,6 +31,8 @@ La tabla completa está en `docs/hosting-comparison.md`.
 - La variable se llama `RAWG_API_KEY` y **no** `VITE_RAWG_API_KEY`: Vite solo incluye en el bundle las variables con prefijo `VITE_`, así que la clave no entra en el JavaScript compilado.
 - Descubrí un detalle importante: RAWG devuelve en los campos `next` y `previous` URLs completas con `?key=...`. Si el proxy las reenviara, la clave llegaría al navegador. El proxy las convierte en booleanos y elimina la clave de cualquier otro campo. Hay tests para esto.
 - Lo que sí puede ver cualquiera en `F12 → Network` es la ruta `/api/rawg` y los datos de los juegos (son públicos). **Límite que asumo:** el proxy es público; cualquiera podría llamarlo y gastar parte de mi cuota. Lo reduzco con una lista blanca de rutas y parámetros, caché en el borde y, si hiciera falta, rotar la clave en RAWG.
+
+**Verificación en producción (2026-12-01):** abrí la URL pública y en la pestaña Network solo aparecen llamadas a `/api/rawg?path=...`, todas con 200 y sin `key=`. Las respuestas del proxy no contienen la clave y las rutas o valores no permitidos devuelven 400, y el método POST 405. La página sirve una política CSP estricta (`default-src 'self'`) y no hay errores en la consola.
 
 ## 3. ¿Qué vulnerabilidad o fallo evité por meter la seguridad en los artefactos de OpenSpec antes de programar?
 
