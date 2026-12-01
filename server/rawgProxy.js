@@ -19,7 +19,7 @@ const ALLOWED_PARAMS = {
   page_size: /^[1-9][0-9]?$/,
   search: /^[^\u0000-\u001f\u007f]{1,100}$/,
   genres: /^[a-z0-9,_-]{1,60}$/,
-  platforms: /^[0-9,]{1,30}$/,
+  parent_platforms: /^[0-9,]{1,30}$/,
   ordering: /^-?[a-z_]{1,30}$/,
 }
 

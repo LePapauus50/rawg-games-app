@@ -70,13 +70,21 @@ describe('handleRawgRequest: rutas, métodos y parámetros', () => {
     ['page_size', '999'],
     ['genres', 'action;drop'],
     ['genres', '<script>'],
-    ['platforms', 'pc,ps4'],
+    ['parent_platforms', 'pc,ps4'],
     ['ordering', '-added; rm'],
   ])('devuelve 400 con %s=%s no válido', async (name, value) => {
     const fetchImpl = fakeFetch(200)
     const r = await handleRawgRequest({ method: 'GET', query: { path: 'games', [name]: value }, apiKey: FAKE_KEY, fetchImpl })
     expect(r.status).toBe(400)
     expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('descarta el parámetro platforms (solo se acepta parent_platforms)', async () => {
+    const fetchImpl = fakeFetch(200, { results: [] })
+    await handleRawgRequest({ method: 'GET', query: { path: 'games', platforms: '1', parent_platforms: '2' }, apiKey: FAKE_KEY, fetchImpl })
+    const calledUrl = new URL(fetchImpl.mock.calls[0][0])
+    expect(calledUrl.searchParams.get('platforms')).toBeNull()
+    expect(calledUrl.searchParams.get('parent_platforms')).toBe('2')
   })
 
   it('rechaza un parámetro repetido (array con más de un valor)', async () => {
