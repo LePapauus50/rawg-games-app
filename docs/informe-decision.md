@@ -3,7 +3,7 @@
 > Borrador preparado para que lo revises y lo reescribas con tus palabras antes de entregarlo. Los datos marcados con **[COMPLETAR]** dependen del despliegue real.
 
 Proyecto: Explorador de videojuegos con la API de RAWG (React + Vite + función serverless).
-Repositorio: **[COMPLETAR: URL del repositorio en GitHub]** · Aplicación desplegada: **[COMPLETAR: URL pública]**
+Repositorio: <https://github.com/LePapauus50/rawg-games-app> · Aplicación desplegada: **[COMPLETAR: URL pública]**
 
 ## 1. ¿Qué plataforma elegí y por qué descarté las otras?
 
