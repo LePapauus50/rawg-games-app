@@ -15,7 +15,25 @@ describe('GameCard', () => {
     expect(screen.getByRole('img', { name: /portada de grand theft auto v/i })).toHaveAttribute('src', full.background_image)
     expect(screen.getByRole('link', { name: 'Grand Theft Auto V' })).toHaveAttribute('href', '#/game/3498')
     expect(screen.getByText('92')).toBeInTheDocument()
-    expect(screen.getByText('PC · PlayStation')).toBeInTheDocument()
+    expect(screen.getByText('PC · PS')).toBeInTheDocument()
+    expect(screen.getByLabelText('Plataformas: PC, PlayStation')).toBeInTheDocument()
+  })
+
+  it('muestra el rango con tres cifras', () => {
+    render(<GameCard game={full} rank={7} />)
+    expect(screen.getByText('#007')).toBeInTheDocument()
+  })
+
+  it('sin portada compone la celda con las iniciales en puntos, no con un hueco vacío', () => {
+    const { container } = render(<GameCard game={{ id: 5, name: 'Half-Life 2', background_image: null }} />)
+    expect(screen.getByRole('img', { name: /sin portada/i })).toBeInTheDocument()
+    expect(container.querySelectorAll('.card-empty .dm-on').length).toBeGreaterThan(10)
+  })
+
+  it('el medidor de puntuación es decorativo y el número se lee como texto', () => {
+    const { container } = render(<GameCard game={full} />)
+    expect(container.querySelector('.meter')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelectorAll('.meter-on--top')).toHaveLength(9)
   })
 
   it('usa valores alternativos cuando faltan datos', () => {

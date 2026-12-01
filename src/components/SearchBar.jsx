@@ -22,13 +22,14 @@ export default function SearchBar({ value, onSearch, delay = SEARCH_DEBOUNCE_MS 
   }, [value])
 
   return (
-    <label>
-      Buscar por nombre
+    <label className="field field--search">
+      <span className="field-label mono">Buscar por nombre</span>
       <input
         type="search"
         value={text}
         maxLength={100}
         placeholder="Ej.: zelda"
+        autoComplete="off"
         onChange={(e) => setText(e.target.value)}
       />
     </label>

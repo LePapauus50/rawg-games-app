@@ -30,8 +30,8 @@ export default function Filters({ search, genres, platforms, onSearch, onGenres,
   return (
     <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
       <SearchBar value={search} onSearch={onSearch} />
-      <label>
-        Género
+      <label className="field">
+        <span className="field-label mono">Género</span>
         <select value={genres} onChange={(e) => onGenres(e.target.value)}>
           <option value="">Todos</option>
           {options.genres.map((o) => (
@@ -41,8 +41,8 @@ export default function Filters({ search, genres, platforms, onSearch, onGenres,
           ))}
         </select>
       </label>
-      <label>
-        Plataforma
+      <label className="field">
+        <span className="field-label mono">Plataforma</span>
         <select value={platforms} onChange={(e) => onPlatforms(e.target.value)}>
           <option value="">Todas</option>
           {options.platforms.map((o) => (
@@ -52,10 +52,14 @@ export default function Filters({ search, genres, platforms, onSearch, onGenres,
           ))}
         </select>
       </label>
-      <button type="button" onClick={onClear} disabled={!active}>
+      <button type="button" className="btn" onClick={onClear} disabled={!active}>
         Limpiar filtros
       </button>
-      {options.failed && <p role="status">No se pudieron cargar los filtros.</p>}
+      {options.failed && (
+        <p className="filters-note mono" role="status">
+          No se pudieron cargar los filtros.
+        </p>
+      )}
     </form>
   )
 }
