@@ -18,6 +18,15 @@ describe('rawgClient', () => {
     expect(url).toContain('search=zelda')
   })
 
+  it('envía el filtro de plataforma como parent_platforms y el de género como genres', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(res(200, {}))
+    await getGames({ genres: 'action', platforms: '1' }, { fetchImpl })
+    const params = new URL(fetchImpl.mock.calls[0][0], 'http://x').searchParams
+    expect(params.get('parent_platforms')).toBe('1')
+    expect(params.get('genres')).toBe('action')
+    expect(params.get('platforms')).toBeNull()
+  })
+
   it('omite parámetros vacíos', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(res(200, {}))
     await getGames({ page: 1, search: '', genres: undefined }, { fetchImpl })
